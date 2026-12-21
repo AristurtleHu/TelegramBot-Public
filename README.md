@@ -94,14 +94,16 @@ gh repo create telegram-digest --private --source=. --push
 
 ### 6. Add repository secrets
 
-In the GitHub repo: **Settings → Secrets and variables → Actions → New repository secret**, or with `gh`:
+In the GitHub repo: **Settings → Secrets and variables → Actions → New repository secret**, or with `gh`. Run each command **without `--body`** so it prompts for the value interactively — that keeps secrets out of shell history and process arguments (paste the value and press Enter):
 
 ```bash
-gh secret set TG_API_ID     --body "your_api_id"
-gh secret set TG_API_HASH   --body "your_api_hash"
-gh secret set TG_SESSION    --body "the StringSession from login.py"
-gh secret set LLM_API_KEY   --body "your_llm_api_key"
+gh secret set TG_API_ID
+gh secret set TG_API_HASH
+gh secret set TG_SESSION
+gh secret set LLM_API_KEY
 ```
+
+(`--body "..."` also works, but the secret then lands in your shell history and `ps` output; avoid it for real credentials.)
 
 Note: `login.py` reads `api_id`/`api_hash` from `config.json`, while Actions passes them through `TG_API_ID` / `TG_API_HASH`; both are supported by `main.py`.
 
