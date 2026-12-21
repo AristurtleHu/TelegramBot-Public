@@ -36,17 +36,17 @@ Edit `config.json`:
 
 ```json
 {
-  "model": "gpt-4o-mini",
+  "model": "gpt-6.3-astra",
   "base_url": "https://api.openai.com/v1",
   "api_key_env": "LLM_API_KEY",
-  "max_tokens": 4096,
+  "max_tokens": 32768,
   "reasoning_effort": ""
 }
 ```
 
 - `base_url` is the OpenAI-compatible base URL, e.g. `https://api.openai.com/v1`, `https://api.deepseek.com`, or `https://generativelanguage.googleapis.com/v1beta/openai`.
 - `api_key_env` names the environment variable read for the key; `LLM_API_KEY` is used as a fallback in the GitHub Actions workflow.
-- `max_tokens` / `reasoning_effort`: reasoning models (for example DeepSeek reasoning models or Gemini flash with thinking) can spend a large hidden token budget. Use a matching `max_tokens` (e.g. `32768`) and `reasoning_effort` (e.g. `"low"`) if the provider supports it; for normal chat models leave `reasoning_effort` empty.
+- `max_tokens` / `reasoning_effort`: the default `32768` leaves room for models that spend tokens on hidden reasoning; lower it if your provider has a smaller output limit. Set `reasoning_effort` (e.g. `"low"`) only if the model/provider supports it; otherwise leave it empty.
 
 The prompt in `main.py` is written in English and asks for a three-section summary. Edit the `PROMPT` string to change output language or style.
 
@@ -119,7 +119,7 @@ GitHub → **Actions → daily-digest → Run workflow**. Wait for the green che
 | `model` | Model name passed to `/chat/completions` |
 | `base_url` | OpenAI-compatible API base URL (without `/chat/completions`) |
 | `api_key_env` | Environment variable name that holds the LLM API key; falls back to `LLM_API_KEY` |
-| `max_tokens` | Max output tokens (default 32768 in code; lower it for models with smaller limits) |
+| `max_tokens` | Max output tokens (default `32768`; lower it for models with smaller limits) |
 | `reasoning_effort` | Optional; sent to `/chat/completions` only when non-empty |
 
 ## How It Works
