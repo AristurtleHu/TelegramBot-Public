@@ -62,6 +62,14 @@ uv run login.py
 
 Enter your phone number (including country code), the login code, and the 2FA password if enabled. The script prints a long StringSession — copy it; this is the `TG_SESSION` secret.
 
+`login.py` does not save a local session file. To reuse the printed session locally, export it before running other commands:
+
+```bash
+export TG_SESSION="paste-the-string-here"
+```
+
+Otherwise `main.py` will prompt you to log in again and create a local (gitignored) `telegram.session` file.
+
 List the groups/channels you are in:
 
 ```bash
@@ -85,11 +93,13 @@ Run without `--dry` locally only if your local account can send messages; otherw
 
 ### 5. Push to a private GitHub repo
 
+Keep your configured copy in a **private** repository, not in a public fork. If you cloned this public repo, rename its remote first so `gh` can add the new private repo, then commit and push:
+
 ```bash
-git init -b main
+git remote rename origin upstream
 git add .
-git commit -m "feat: initial commit"
-gh repo create telegram-digest --private --source=. --push
+git commit -m "chore: configure my telegram digest"
+gh repo create telegram-digest --private --source=. --remote=origin --push
 ```
 
 ### 6. Add repository secrets
