@@ -1,0 +1,5 @@
+telegram.session*
+*.session
+__pycache__/
+*.pyc
+.env

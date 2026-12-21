@@ -1,0 +1,21 @@
+name: daily-digest
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # 09:00 UTC+8
+  workflow_dispatch: {} # allow manual runs from the Actions tab
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          cache-dependency-glob: main.py
+      - run: uv run main.py
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
