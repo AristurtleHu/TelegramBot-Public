@@ -25,7 +25,7 @@ Daily digest of Telegram group chats: fetch recent messages from configured grou
 
 - [uv](https://docs.astral.sh/uv/) (`uv --version`)
 - A Telegram account that is a member of the groups to summarize
-- An LLM API key (OpenAI, Google Gemini's OpenAI-compatible endpoint, DeepSeek, or any OpenAI-compatible provider)
+- An LLM API key (DeepSeek by default; OpenAI, Google Gemini's OpenAI-compatible endpoint, or any OpenAI-compatible provider also work)
 - Optional: [GitHub CLI](https://cli.github.com/) (`gh`) to create the repo and set secrets quickly
 
 ## Setup
@@ -36,17 +36,17 @@ Edit `config.json`:
 
 ```json
 {
-  "model": "gpt-6.3-astra",
-  "base_url": "https://api.openai.com/v1",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
   "api_key_env": "LLM_API_KEY",
   "max_tokens": 32768,
-  "reasoning_effort": ""
+  "reasoning_effort": "low"
 }
 ```
 
-- `base_url` is the OpenAI-compatible base URL, e.g. `https://api.openai.com/v1`, `https://api.deepseek.com`, or `https://generativelanguage.googleapis.com/v1beta/openai`.
+- `base_url` is the OpenAI-compatible base URL. The default is DeepSeek (`https://api.deepseek.com`); alternatives include `https://api.openai.com/v1` or `https://generativelanguage.googleapis.com/v1beta/openai`.
 - `api_key_env` names the environment variable read for the key; `LLM_API_KEY` is used as a fallback in the GitHub Actions workflow.
-- `max_tokens` / `reasoning_effort`: the default `32768` leaves room for models that spend tokens on hidden reasoning; lower it if your provider has a smaller output limit. Set `reasoning_effort` (e.g. `"low"`) only if the model/provider supports it; otherwise leave it empty.
+- `max_tokens` / `reasoning_effort`: defaults are `32768` and `"low"` for DeepSeek's thinking-capable models; lower `max_tokens` and leave `reasoning_effort` empty if your provider/model does not support them.
 
 The prompt in `main.py` is written in English and asks for a three-section summary. Edit the `PROMPT` string to change output language or style.
 
