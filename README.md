@@ -13,13 +13,11 @@ Daily digest of Telegram group chats: fetch recent messages from configured grou
 
 ## Files
 
-| File | Purpose |
-| --- | --- |
-| `main.py` | Fetch group messages → call the LLM → format → send to Saved Messages |
-| `login.py` | Local one-time login to generate a Telethon StringSession (`TG_SESSION`) |
-| `config.json` | Chat IDs/names, time window, model name, API base URL, output settings |
-| `.github/workflows/digest.yml` | Scheduled GitHub Actions run (daily + manual dispatch) |
-| `.gitignore` | Ignores local session files and caches |
+- `main.py` — Fetch group messages → call the LLM → format → send to Saved Messages
+- `login.py` — Local one-time login to generate a Telethon StringSession (`TG_SESSION`)
+- `config.json` — Chat IDs/names, time window, model name, API base URL, output settings
+- `.github/workflows/digest.yml` — Scheduled GitHub Actions run (daily + manual dispatch)
+- `.gitignore` — Ignores local session files and caches
 
 ## Requirements
 
